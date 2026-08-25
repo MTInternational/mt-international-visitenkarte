@@ -1,27 +1,26 @@
-```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MT International GmbH | Umzüge & Logistik</title>
+    <title>MT International GmbH | Umzüge & Transporte</title>
 
     <meta name="description"
-          content="MT International GmbH – professionelle Umzüge, Transporte, Einlagerungen und Logistik.">
+          content="MT International GmbH – Ihr Partner für Privat-, Firmen- und Auslandsumzüge, Transporte und Einlagerungen.">
 
     <style>
+
         :root {
-            --black: #050505;
-            --black-soft: #0b0b0b;
-            --panel: #101010;
-            --panel-light: #151515;
-            --gold: #e5aa25;
-            --gold-light: #f1bd42;
+            --blue: #4387c5;
+            --blue-dark: #286ca9;
+            --red: #f26455;
+            --dark: #20252a;
+            --text: #33383d;
+            --muted: #747b82;
+            --light: #f5f7f9;
             --white: #ffffff;
-            --text: #eeeeee;
-            --muted: #b4b4b4;
-            --border: #303030;
+            --border: #e5e9ed;
         }
 
         * {
@@ -36,920 +35,1153 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background:
-                radial-gradient(circle at top center, #171717 0%, #080808 35%, #030303 100%);
+            background: var(--white);
             color: var(--text);
-            min-height: 100vh;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         a {
+            text-decoration: none;
             color: inherit;
         }
 
-        .page {
-            width: 100%;
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 24px 14px 35px;
-        }
 
-        /* =========================
-           LOGO / HEADER
-        ========================= */
+        /* =========================================
+           TOP BAR
+        ========================================= */
 
-        .hero {
-            text-align: center;
-            padding: 12px 12px 28px;
-        }
-
-        .logo {
-            display: inline-block;
-            color: var(--gold);
-            font-size: clamp(52px, 15vw, 90px);
-            font-weight: 900;
-            font-style: italic;
-            line-height: .8;
-            letter-spacing: -7px;
-            text-shadow: 0 0 25px rgba(229, 170, 37, .12);
-        }
-
-        .logo-sub {
-            margin-top: 12px;
-            font-size: clamp(22px, 6vw, 38px);
-            font-weight: 300;
-            letter-spacing: 7px;
-            color: #f1f1f1;
-        }
-
-        .logo-tagline {
-            margin-top: 8px;
-            color: var(--gold);
+        .topbar {
+            background: var(--blue);
+            color: white;
             font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 4px;
         }
 
-        .hero-title {
-            margin-top: 34px;
-            font-size: clamp(28px, 7vw, 46px);
-            line-height: 1.05;
-            font-weight: 800;
-            color: var(--white);
-        }
+        .topbar-inner {
+            max-width: 1180px;
+            margin: auto;
+            padding: 8px 20px;
 
-        .hero-title span {
-            display: block;
-            color: var(--gold);
-            margin-top: 8px;
-        }
-
-        /* =========================
-           VALUES
-        ========================= */
-
-        .values {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            margin: 28px 0 26px;
-        }
-
-        .value {
-            padding: 8px 12px;
-            text-align: center;
-            border-right: 1px solid #444;
-        }
-
-        .value:last-child {
-            border-right: none;
-        }
-
-        .value-icon {
-            color: var(--gold);
-            font-size: 35px;
-            line-height: 1;
-            margin-bottom: 13px;
-        }
-
-        .value-title {
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: .5px;
-            color: var(--white);
-        }
-
-        .value-text {
-            margin-top: 7px;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* =========================
-           PANELS
-        ========================= */
-
-        .panel {
-            background: linear-gradient(145deg, #111111, #0b0b0b);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 28px 24px;
-            margin-top: 16px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, .25);
-        }
-
-        .section-title {
-            font-size: 24px;
-            font-weight: 800;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            color: var(--white);
-        }
-
-        .section-title span {
-            color: var(--gold);
-        }
-
-        .gold-line {
-            width: 76px;
-            height: 3px;
-            background: var(--gold);
-            margin: 12px 0 27px;
-        }
-
-        /* =========================
-           SERVICES
-        ========================= */
-
-        .services {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            column-gap: 35px;
-            row-gap: 28px;
-        }
-
-        .service {
-            display: grid;
-            grid-template-columns: 48px 1fr;
-            gap: 12px;
-            align-items: start;
-        }
-
-        .service-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gold);
-            font-size: 27px;
+            justify-content: flex-end;
+            gap: 25px;
         }
 
-        .service-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: var(--white);
-            margin-bottom: 3px;
+        .topbar span {
+            opacity: .95;
         }
 
-        .service-text {
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.45;
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        header {
+            background: white;
+            border-bottom: 1px solid #edf0f2;
         }
 
-        /* =========================
-           CONTACT
-        ========================= */
+        .header-inner {
+            max-width: 1180px;
+            margin: auto;
+            padding: 18px 20px;
 
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .contact-button {
-            min-height: 155px;
-            border: 1px solid #3a3a3a;
-            border-radius: 13px;
-            background: #0d0d0d;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 16px 10px;
-            transition: transform .15s ease,
-                        border-color .15s ease,
-                        background .15s ease;
-        }
-
-        .contact-button:hover {
-            transform: translateY(-2px);
-            border-color: var(--gold);
-        }
-
-        .contact-button.request {
-            background: linear-gradient(145deg, #efb532, #d99b18);
-            color: #090909;
-            border-color: var(--gold);
-        }
-
-        .contact-icon {
-            width: 56px;
-            height: 56px;
-            border: 2px solid var(--gold);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: var(--gold);
-            font-size: 27px;
-            margin-bottom: 15px;
-        }
-
-        .request .contact-icon {
-            color: #111;
-            border-color: #111;
-        }
-
-        .contact-title {
-            font-size: 15px;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .contact-detail {
-            margin-top: 8px;
-            color: var(--gold);
-            font-size: 13px;
-            word-break: break-word;
-        }
-
-        .request .contact-detail {
-            color: #111;
-        }
-
-        /* =========================
-           WEBSITE
-        ========================= */
-
-        .website {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 21px 24px;
-            text-decoration: none;
+            gap: 30px;
         }
 
-        .website-left {
+
+        /* LOGO */
+
+        .logo {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 12px;
         }
 
-        .website-icon {
-            font-size: 36px;
-            color: var(--white);
-        }
+        .logo-symbol {
+            width: 58px;
+            height: 58px;
 
-        .website-title {
-            font-size: 15px;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
+            border-radius: 50%;
 
-        .website-url {
-            margin-top: 4px;
-            color: var(--gold);
-            font-size: 14px;
-        }
+            background: linear-gradient(
+                135deg,
+                #e8f4fc,
+                #c9e3f5
+            );
 
-        .arrow {
-            color: var(--gold);
-            font-size: 34px;
-        }
+            border: 2px solid #a9d0e9;
 
-        /* =========================
-           STATISTIK
-        ========================= */
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            padding: 22px 12px;
-        }
-
-        .stat {
-            text-align: center;
-            padding: 5px 10px;
-            border-right: 1px solid #444;
-        }
-
-        .stat:last-child {
-            border-right: none;
-        }
-
-        .stat-icon {
-            color: var(--gold);
-            font-size: 26px;
-            margin-bottom: 5px;
-        }
-
-        .stat-number {
-            color: var(--gold);
-            font-size: 17px;
-            font-weight: 800;
-        }
-
-        .stat-title {
-            margin-top: 4px;
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        .footer {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 25px;
-            padding: 28px 12px 5px;
-            color: var(--muted);
-        }
-
-        .address {
             display: flex;
-            gap: 15px;
-        }
-
-        .address-icon {
-            color: var(--gold);
-            font-size: 28px;
-        }
-
-        .company-name {
-            color: var(--gold);
-            font-weight: 800;
-            margin-bottom: 4px;
-        }
-
-        .legal {
-            border-left: 1px solid #444;
-            padding-left: 28px;
-            display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: center;
+
+            color: var(--blue);
+            font-weight: 900;
+            font-size: 15px;
+        }
+
+        .logo-text strong {
+            display: block;
+
+            font-size: 25px;
+            font-weight: 800;
+
+            color: var(--red);
+            line-height: 1;
+        }
+
+        .logo-text strong span {
+            color: var(--blue);
+        }
+
+        .logo-text small {
+            display: block;
+            margin-top: 5px;
+
+            font-size: 10px;
+            letter-spacing: .4px;
+
+            color: #9aa1a7;
+        }
+
+
+        /* PHONE */
+
+        .phone {
+            display: flex;
+            align-items: center;
             gap: 10px;
         }
 
-        .legal a {
-            text-decoration: none;
-            color: var(--muted);
+        .phone-icon {
+            color: var(--red);
+            font-size: 34px;
+        }
+
+        .phone-text small {
+            display: block;
+            color: #8b9298;
+            font-size: 11px;
+        }
+
+        .phone-text strong {
+            display: block;
+            color: var(--blue);
+            font-size: 18px;
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        .navigation {
+            border-top: 1px solid #f0f2f4;
+        }
+
+        .nav-inner {
+            max-width: 1180px;
+            margin: auto;
+
+            padding: 0 20px;
+
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .nav-inner a {
+            padding: 14px 18px;
+
+            color: #737b83;
             font-size: 13px;
+            font-weight: 600;
+
+            transition: .2s;
         }
 
-        .legal a:hover {
-            color: var(--gold);
+        .nav-inner a:hover {
+            color: var(--blue);
         }
 
-        .copyright {
+        .nav-inner .active {
+            color: var(--red);
+        }
+
+        .nav-inner .request {
+            margin-left: auto;
+
+            background: var(--red);
+            color: white;
+
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        .nav-inner .request:hover {
+            background: #e65345;
+            color: white;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+            position: relative;
+
+            min-height: 390px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(15,20,25,.92) 0%,
+                    rgba(15,20,25,.75) 52%,
+                    rgba(15,20,25,.30) 100%
+                ),
+                linear-gradient(
+                    135deg,
+                    #333c44,
+                    #111518
+                );
+
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+
+            width: 480px;
+            height: 480px;
+
+            right: -120px;
+            bottom: -220px;
+
+            border-radius: 50%;
+
+            border: 70px solid rgba(67,135,197,.12);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+
+            max-width: 1180px;
+            margin: auto;
+
+            padding: 75px 20px;
+        }
+
+        .hero-small {
+            color: white;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            max-width: 700px;
+
+            color: white;
+
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.12;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--red);
+        }
+
+        .hero p {
+            max-width: 620px;
+
+            color: #e2e5e8;
+
+            font-size: 17px;
+            line-height: 1.7;
+
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-button {
+            padding: 14px 24px;
+
+            border-radius: 3px;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-button.primary {
+            background: var(--red);
+            color: white;
+        }
+
+        .hero-button.secondary {
+            background: white;
+            color: var(--dark);
+        }
+
+
+        /* =========================================
+           INTRO
+        ========================================= */
+
+        .intro {
+            max-width: 900px;
+            margin: auto;
+
             text-align: center;
-            color: #666;
-            font-size: 10px;
-            margin-top: 18px;
+
+            padding: 65px 20px 45px;
         }
 
-        /* =========================
+        .eyebrow {
+            color: var(--blue);
+
+            font-size: 12px;
+            font-weight: 800;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+
+            margin-bottom: 8px;
+        }
+
+        .intro h2 {
+            color: var(--dark);
+
+            font-size: 32px;
+            line-height: 1.25;
+
+            margin-bottom: 15px;
+        }
+
+        .intro h2 span {
+            color: var(--blue);
+        }
+
+        .intro p {
+            color: var(--muted);
+
+            max-width: 720px;
+            margin: auto;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           SERVICES
+        ========================================= */
+
+        .services-section {
+            background: var(--light);
+
+            padding: 55px 20px 70px;
+        }
+
+        .services-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            color: var(--dark);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .services-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .service {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            padding: 27px 23px;
+
+            border-radius: 4px;
+
+            transition:
+                transform .2s,
+                box-shadow .2s;
+        }
+
+        .service:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,.08);
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+
+            border-radius: 50%;
+
+            background: #edf6fc;
+
+            color: var(--blue);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+
+            margin-bottom: 17px;
+        }
+
+        .service h3 {
+            color: var(--dark);
+
+            font-size: 17px;
+
+            margin-bottom: 7px;
+        }
+
+        .service p {
+            color: var(--muted);
+
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           CONTACT
+        ========================================= */
+
+        .contact-section {
+            padding: 65px 20px;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .contact-box {
+            background: var(--dark);
+
+            padding: 40px;
+
+            border-radius: 4px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 35px;
+
+            align-items: center;
+        }
+
+        .contact-box h2 {
+            color: white;
+
+            font-size: 28px;
+            line-height: 1.25;
+
+            margin-bottom: 10px;
+        }
+
+        .contact-box h2 span {
+            color: var(--red);
+        }
+
+        .contact-box p {
+            color: #bfc5ca;
+
+            font-size: 14px;
+        }
+
+        .contact-buttons {
+            display: grid;
+            gap: 10px;
+        }
+
+        .contact-button {
+            min-height: 52px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 3px;
+
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .call {
+            background: var(--blue);
+            color: white;
+        }
+
+        .email {
+            background: white;
+            color: var(--dark);
+        }
+
+        .request-big {
+            background: var(--red);
+            color: white;
+        }
+
+
+        /* =========================================
+           WEBSITE
+        ========================================= */
+
+        .website-link {
+            text-align: center;
+
+            padding: 20px;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--blue);
+
+            font-weight: 700;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            background: #f1f3f5;
+
+            padding: 28px 20px;
+
+            text-align: center;
+
+            color: #858d94;
+
+            font-size: 11px;
+        }
+
+        footer a {
+            color: var(--blue);
+        }
+
+
+        /* =========================================
            MOBILE
-        ========================= */
+        ========================================= */
 
-        @media (max-width: 620px) {
+        @media (max-width: 760px) {
 
-            .page {
-                padding: 14px 10px 28px;
+            .topbar-inner {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .header-inner {
+                padding: 14px 16px;
+            }
+
+            .logo-symbol {
+                width: 48px;
+                height: 48px;
+            }
+
+            .logo-text strong {
+                font-size: 21px;
+            }
+
+            .phone {
+                display: none;
+            }
+
+            .navigation {
+                overflow-x: auto;
+            }
+
+            .nav-inner {
+                width: max-content;
+            }
+
+            .nav-inner a {
+                padding: 12px 13px;
+                font-size: 12px;
+            }
+
+            .nav-inner .request {
+                margin-left: 0;
             }
 
             .hero {
-                padding-top: 10px;
+                min-height: auto;
             }
 
-            .logo {
-                font-size: 62px;
+            .hero-inner {
+                padding: 55px 20px;
             }
 
-            .logo-sub {
-                font-size: 22px;
-                letter-spacing: 5px;
+            .hero h1 {
+                font-size: 34px;
             }
 
-            .logo-tagline {
-                font-size: 10px;
-                letter-spacing: 3px;
+            .hero p {
+                font-size: 15px;
             }
 
-            .hero-title {
-                margin-top: 28px;
-                font-size: 29px;
+            .hero-button {
+                width: 100%;
+                justify-content: center;
             }
 
-            .values {
-                grid-template-columns: 1fr 1fr;
-                row-gap: 22px;
+            .intro {
+                padding: 50px 20px 35px;
             }
 
-            .value:nth-child(2) {
-                border-right: none;
+            .intro h2 {
+                font-size: 27px;
             }
 
-            .value:nth-child(1),
-            .value:nth-child(2) {
-                padding-bottom: 12px;
+            .services-grid {
+                grid-template-columns: 1fr;
             }
 
-            .value-icon {
+            .contact-box {
+                grid-template-columns: 1fr;
+                padding: 28px 22px;
+            }
+        }
+
+
+        @media (max-width: 400px) {
+
+            .logo-text small {
+                font-size: 8px;
+            }
+
+            .hero h1 {
                 font-size: 30px;
             }
 
-            .services {
-                grid-template-columns: 1fr;
-                gap: 23px;
-            }
-
-            .panel {
-                padding: 23px 17px;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-button {
-                min-height: 100px;
-                flex-direction: row;
-                justify-content: flex-start;
-                text-align: left;
-                padding: 15px 18px;
-            }
-
-            .contact-icon {
-                flex-shrink: 0;
-                margin: 0 17px 0 0;
-                width: 48px;
-                height: 48px;
-                font-size: 23px;
-            }
-
-            .contact-detail {
-                margin-top: 3px;
-            }
-
-            .stats {
-                grid-template-columns: 1fr 1fr;
-                row-gap: 20px;
-            }
-
-            .stat:nth-child(2) {
-                border-right: none;
-            }
-
-            .stat:nth-child(3) {
-                border-right: 1px solid #444;
-            }
-
-            .footer {
-                grid-template-columns: 1fr;
-            }
-
-            .legal {
-                border-left: none;
-                border-top: 1px solid #333;
-                padding: 18px 0 0;
-            }
-
-            .website {
-                padding: 18px;
-            }
-
-            .website-title {
-                font-size: 13px;
-            }
-
-            .website-url {
-                font-size: 12px;
+            .hero-inner {
+                padding: 45px 18px;
             }
         }
 
-        @media (max-width: 360px) {
-
-            .logo {
-                font-size: 52px;
-            }
-
-            .logo-sub {
-                font-size: 18px;
-            }
-
-            .hero-title {
-                font-size: 25px;
-            }
-
-            .services {
-                gap: 20px;
-            }
-
-            .service {
-                grid-template-columns: 40px 1fr;
-            }
-
-            .service-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 23px;
-            }
-        }
     </style>
 </head>
 
+
 <body>
 
-<div class="page">
 
-    <!-- =========================
-         HEADER
-    ========================== -->
+<!-- =========================================
+     TOP BAR
+========================================= -->
 
-    <header class="hero">
+<div class="topbar">
 
-        <div class="logo">
-            MT
-        </div>
+    <div class="topbar-inner">
 
-        <div class="logo-sub">
-            INTERNATIONAL
-        </div>
+        <span>◉ Auslandsumzüge</span>
+        <span>◉ Privat- und Firmenumzüge</span>
+        <span>◉ Einlagerungen</span>
 
-        <div class="logo-tagline">
-            UMZÜGE &amp; LOGISTIK
-        </div>
-
-        <h1 class="hero-title">
-            IHR PARTNER FÜR
-            <span>PROFESSIONELLE UMZÜGE &amp; LOGISTIK</span>
-        </h1>
-
-    </header>
-
-
-    <!-- =========================
-         WERTE
-    ========================== -->
-
-    <section class="values">
-
-        <div class="value">
-            <div class="value-icon">♢</div>
-            <div class="value-title">ZUVERLÄSSIG</div>
-            <div class="value-text">
-                Sicher und<br>pünktlich
-            </div>
-        </div>
-
-        <div class="value">
-            <div class="value-icon">♟</div>
-            <div class="value-title">PERSÖNLICH</div>
-            <div class="value-text">
-                Individuelle<br>Beratung
-            </div>
-        </div>
-
-        <div class="value">
-            <div class="value-icon">⌖</div>
-            <div class="value-title">FLEXIBEL</div>
-            <div class="value-text">
-                Deutschland &amp;<br>Europa
-            </div>
-        </div>
-
-        <div class="value">
-            <div class="value-icon">✓</div>
-            <div class="value-title">FAIR</div>
-            <div class="value-text">
-                Transparente<br>Preise
-            </div>
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         LEISTUNGEN
-    ========================== -->
-
-    <section class="panel">
-
-        <h2 class="section-title">
-            Unsere <span>Leistungen</span>
-        </h2>
-
-        <div class="gold-line"></div>
-
-        <div class="services">
-
-            <div class="service">
-                <div class="service-icon">▣</div>
-                <div>
-                    <div class="service-title">PRIVATUMZÜGE</div>
-                    <div class="service-text">
-                        Komplettservice für Ihren Umzug –
-                        sorgfältig und zuverlässig.
-                    </div>
-                </div>
-            </div>
-
-            <div class="service">
-                <div class="service-icon">⌂</div>
-                <div>
-                    <div class="service-title">EINLAGERUNG</div>
-                    <div class="service-text">
-                        Sichere und flexible Lagerung
-                        Ihrer Möbel und Gegenstände.
-                    </div>
-                </div>
-            </div>
-
-            <div class="service">
-                <div class="service-icon">▥</div>
-                <div>
-                    <div class="service-title">FIRMENUMZÜGE</div>
-                    <div class="service-text">
-                        Effiziente Umzüge für Unternehmen –
-                        minimale Ausfallzeit, maximale Planung.
-                    </div>
-                </div>
-            </div>
-
-            <div class="service">
-                <div class="service-icon">⚑</div>
-                <div>
-                    <div class="service-title">SPEZIALTRANSPORTE</div>
-                    <div class="service-text">
-                        Klavier, Tresore, Kunst &amp; empfindliche
-                        Güter – in besten Händen.
-                    </div>
-                </div>
-            </div>
-
-            <div class="service">
-                <div class="service-icon">◆</div>
-                <div>
-                    <div class="service-title">MÖBEL- &amp; KÜCHENMONTAGE</div>
-                    <div class="service-text">
-                        Fachgerechte Demontage und Montage
-                        Ihrer Möbel und Küchen.
-                    </div>
-                </div>
-            </div>
-
-            <div class="service">
-                <div class="service-icon">⌁</div>
-                <div>
-                    <div class="service-title">REINIGUNGSSERVICE</div>
-                    <div class="service-text">
-                        Gründliche Endreinigung für eine
-                        reibungslose Übergabe.
-                    </div>
-                </div>
-            </div>
-
-            <div class="service">
-                <div class="service-icon">▦</div>
-                <div>
-                    <div class="service-title">VERPACKUNGSSERVICE</div>
-                    <div class="service-text">
-                        Professionelles Verpacken durch
-                        unser geschultes Team.
-                    </div>
-                </div>
-            </div>
-
-            <div class="service">
-                <div class="service-icon">✦</div>
-                <div>
-                    <div class="service-title">EUROPAWEITE UMZÜGE</div>
-                    <div class="service-text">
-                        Umzüge und Transporte in ganz Europa –
-                        zuverlässig und termingerecht.
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         KONTAKT
-    ========================== -->
-
-    <section class="panel">
-
-        <h2 class="section-title">
-            Direkt <span>Kontakt</span> aufnehmen
-        </h2>
-
-        <div class="gold-line"></div>
-
-        <div class="contact-grid">
-
-            <a
-                class="contact-button"
-                href="tel:+4917642939857"
-            >
-                <div class="contact-icon">☎</div>
-
-                <div>
-                    <div class="contact-title">
-                        Jetzt anrufen
-                    </div>
-
-                    <div class="contact-detail">
-                        0176 42939857
-                    </div>
-                </div>
-            </a>
-
-
-            <a
-                class="contact-button"
-                href="mailto:info@mt-international.de"
-            >
-                <div class="contact-icon">✉</div>
-
-                <div>
-                    <div class="contact-title">
-                        E-Mail senden
-                    </div>
-
-                    <div class="contact-detail">
-                        info@mt-international.de
-                    </div>
-                </div>
-            </a>
-
-
-            <a
-                class="contact-button request"
-                href="https://anfragen.mt-international.de/"
-            >
-                <div class="contact-icon">▤</div>
-
-                <div>
-                    <div class="contact-title">
-                        Jetzt Anfrage stellen
-                    </div>
-
-                    <div class="contact-detail">
-                        Anfrageformular öffnen →
-                    </div>
-                </div>
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         WEBSITE
-    ========================== -->
-
-    <a
-        class="panel website"
-        href="https://mt-international.de/"
-        target="_blank"
-        rel="noopener"
-    >
-
-        <div class="website-left">
-
-            <div class="website-icon">
-                ◎
-            </div>
-
-            <div>
-                <div class="website-title">
-                    Besuchen Sie unsere Website
-                </div>
-
-                <div class="website-url">
-                    www.mt-international.de
-                </div>
-            </div>
-
-        </div>
-
-        <div class="arrow">
-            →
-        </div>
-
-    </a>
-
-
-    <!-- =========================
-         STATISTIK
-    ========================== -->
-
-    <section class="panel stats">
-
-        <div class="stat">
-            <div class="stat-icon">▣</div>
-            <div class="stat-number">SEIT 2017</div>
-            <div class="stat-title">für Sie da</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon">♟</div>
-            <div class="stat-number">100+</div>
-            <div class="stat-title">zufriedene Kunden</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon">▣</div>
-            <div class="stat-number">1000+</div>
-            <div class="stat-title">erfolgreiche Umzüge</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-icon">⌖</div>
-            <div class="stat-number">DE &amp; EU</div>
-            <div class="stat-title">bundesweit &amp; international</div>
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         FOOTER
-    ========================== -->
-
-    <footer>
-
-        <div class="footer">
-
-            <div class="address">
-
-                <div class="address-icon">
-                    ⌖
-                </div>
-
-                <div>
-                    <div class="company-name">
-                        MT International GmbH
-                    </div>
-
-                    Nordstormarnstr. 10<br>
-                    23858 Wesenberg<br>
-                    Deutschland
-                </div>
-
-            </div>
-
-
-            <div class="legal">
-
-                <a
-                    href="https://mt-international.de/impressum/"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    ◇ &nbsp; Impressum
-                </a>
-
-                <a
-                    href="https://mt-international.de/datenschutz/"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    ♙ &nbsp; Datenschutz
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="copyright">
-            © MT International GmbH
-        </div>
-
-    </footer>
+    </div>
 
 </div>
 
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+    <div class="header-inner">
+
+        <a href="#" class="logo">
+
+            <div class="logo-symbol">
+                MT
+            </div>
+
+            <div class="logo-text">
+
+                <strong>
+                    <span>MT</span> INTERNATIONAL
+                </strong>
+
+                <small>
+                    Möbelspedition · Transporte · Einlagerungen
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <a
+            class="phone"
+            href="tel:+4917642939857"
+        >
+
+            <div class="phone-icon">
+                ☎
+            </div>
+
+            <div class="phone-text">
+
+                <small>
+                    Rufen Sie uns an!
+                </small>
+
+                <strong>
+                    0176 42939857
+                </strong>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="navigation">
+
+        <div class="nav-inner">
+
+            <a href="#start" class="active">
+                Startseite
+            </a>
+
+            <a href="#leistungen">
+                Auslandsumzüge
+            </a>
+
+            <a href="#leistungen">
+                Firmenumzug
+            </a>
+
+            <a href="#leistungen">
+                Privatumzüge
+            </a>
+
+            <a href="#leistungen">
+                Seniorenumzüge
+            </a>
+
+            <a href="#leistungen">
+                Transporte
+            </a>
+
+            <a href="#leistungen">
+                Einlagerungen
+            </a>
+
+            <a href="#kontakt">
+                Kontakt
+            </a>
+
+            <a
+                class="request"
+                href="https://anfragen.mt-international.de/"
+            >
+                Umzugsanfrage
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero" id="start">
+
+    <div class="hero-inner">
+
+        <div class="hero-small">
+            BEI UNS SIND SIE RICHTIG!
+        </div>
+
+        <h1>
+            Ihr Partner für einen
+            <span>stressfreien Umzug</span>
+        </h1>
+
+        <p>
+            Die MT International GmbH ist Ihr zuverlässiger
+            Partner für Umzüge innerhalb Deutschlands,
+            europaweit und ins Ausland.
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a
+                href="https://anfragen.mt-international.de/"
+                class="hero-button primary"
+            >
+                Angebot anfordern →
+            </a>
+
+            <a
+                href="tel:+4917642939857"
+                class="hero-button secondary"
+            >
+                ☎ Jetzt anrufen
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     INTRO
+========================================= -->
+
+<section class="intro">
+
+    <div class="eyebrow">
+        MT INTERNATIONAL GMBH
+    </div>
+
+    <h2>
+        Umziehen mit <span>Erfahrung & Kompetenz</span>
+    </h2>
+
+    <p>
+        Von der ersten Planung bis zum sicheren Transport:
+        Wir kümmern uns professionell um Ihren Umzug und
+        sorgen dafür, dass Ihr Hab und Gut zuverlässig am
+        Ziel ankommt.
+    </p>
+
+</section>
+
+
+
+<!-- =========================================
+     LEISTUNGEN
+========================================= -->
+
+<section
+    class="services-section"
+    id="leistungen"
+>
+
+    <div class="services-container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                UNSER LEISTUNGSPORTFOLIO
+            </div>
+
+            <h2>
+                Unsere Leistungen
+            </h2>
+
+            <p>
+                Individuelle Lösungen für Ihren Umzug
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            <article class="service">
+
+                <div class="service-icon">
+                    🏠
+                </div>
+
+                <h3>
+                    Privatumzüge
+                </h3>
+
+                <p>
+                    Sicher und sorgfältig in Ihr neues Zuhause.
+                    Wir planen und organisieren Ihren Umzug
+                    nach Ihren individuellen Anforderungen.
+                </p>
+
+            </article>
+
+
+            <article class="service">
+
+                <div class="service-icon">
+                    🏢
+                </div>
+
+                <h3>
+                    Firmenumzüge
+                </h3>
+
+                <p>
+                    Präzise geplante Unternehmensumzüge mit
+                    möglichst kurzen Ausfallzeiten.
+                </p>
+
+            </article>
+
+
+            <article class="service">
+
+                <div class="service-icon">
+                    🌍
+                </div>
+
+                <h3>
+                    Auslandsumzüge
+                </h3>
+
+                <p>
+                    Wir organisieren internationale Umzüge
+                    zuverlässig und übernehmen die notwendige
+                    logistische Koordination.
+                </p>
+
+            </article>
+
+
+            <article class="service">
+
+                <div class="service-icon">
+                    👴
+                </div>
+
+                <h3>
+                    Seniorenumzüge
+                </h3>
+
+                <p>
+                    Besonders behutsame Unterstützung und
+                    persönliche Betreuung bei Seniorenumzügen.
+                </p>
+
+            </article>
+
+
+            <article class="service">
+
+                <div class="service-icon">
+                    🚚
+                </div>
+
+                <h3>
+                    Transporte
+                </h3>
+
+                <p>
+                    Sichere Transporte Ihrer Möbel und
+                    Gegenstände mit professioneller Planung.
+                </p>
+
+            </article>
+
+
+            <article class="service">
+
+                <div class="service-icon">
+                    📦
+                </div>
+
+                <h3>
+                    Einlagerungen
+                </h3>
+
+                <p>
+                    Sichere, trockene und flexible Lagerung
+                    Ihrer Möbel und persönlichen Gegenstände.
+                </p>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     KONTAKT
+========================================= -->
+
+<section
+    class="contact-section"
+    id="kontakt"
+>
+
+    <div class="contact-container">
+
+        <div class="contact-box">
+
+            <div>
+
+                <div class="eyebrow">
+                    DIREKTER KONTAKT
+                </div>
+
+                <h2>
+                    Sie planen einen
+                    <span>Umzug?</span>
+                </h2>
+
+                <p>
+                    Wir beraten Sie persönlich und erstellen
+                    Ihnen gerne ein unverbindliches Angebot.
+                </p>
+
+            </div>
+
+
+            <div class="contact-buttons">
+
+                <a
+                    href="tel:+4917642939857"
+                    class="contact-button call"
+                >
+                    ☎ &nbsp; Jetzt anrufen
+                </a>
+
+
+                <a
+                    href="mailto:info@mt-international.de"
+                    class="contact-button email"
+                >
+                    ✉ &nbsp; E-Mail senden
+                </a>
+
+
+                <a
+                    href="https://anfragen.mt-international.de/"
+                    class="contact-button request-big"
+                >
+                    ▣ &nbsp; Jetzt Anfrage stellen
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     WEBSITE
+========================================= -->
+
+<a
+    class="website-link"
+    href="https://mt-international.de/"
+    target="_blank"
+    rel="noopener"
+>
+    www.mt-international.de →
+</a>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    <strong>
+        MT International GmbH
+    </strong>
+
+    <br>
+
+    Nordstormarnstr. 10 · 23858 Wesenberg
+
+    <br><br>
+
+    <a
+        href="https://mt-international.de/impressum/"
+        target="_blank"
+    >
+        Impressum
+    </a>
+
+    &nbsp; · &nbsp;
+
+    <a
+        href="https://mt-international.de/datenschutz/"
+        target="_blank"
+    >
+        Datenschutz
+    </a>
+
+    <br><br>
+
+    © MT International GmbH
+
+</footer>
+
+
 </body>
 </html>
-```
